@@ -237,7 +237,8 @@ class CryptoPortfolioApp:
         if selected:
             values = self.tree.item(selected[0], "values")
             if values:
-                coin_id = str(values[1])
+                label = str(values[0])
+                coin_id = self.label_to_id(label)
         else:
             coin_id = self.label_to_id(self.coin_var.get().strip())
 

@@ -112,13 +112,11 @@ class CryptoPortfolioApp:
         table_frame.columnconfigure(0, weight=1)
         table_frame.rowconfigure(0, weight=1)
 
-        #columns = ("coin", "coin_id", "amount", "price_usd", "change_24h", "value_usd")
         columns = ("coin", "amount", "price_usd", "change_24h", "value_usd")
         self.tree = ttk.Treeview(table_frame, columns=columns, show="headings", selectmode="browse")
 
         col_specs = {
             "coin": ("Coin", 190, "w"),
-            #"coin_id": ("CoinGecko ID", 130, "w"),
             "amount": ("Amount", 120, "e"),
             "price_usd": ("Price (USD)", 140, "e"),
             "change_24h": ("24h Change", 120, "e"),
@@ -274,7 +272,7 @@ class CryptoPortfolioApp:
         values = self.tree.item(selected[0], "values")
         if not values:
             return
-        #label, _coin_id, amount = values[0], values[1], values[2]
+        
         label, amount = values[0], values[1]
         if label in self.coin_combo["values"]:
             self.coin_var.set(label)
@@ -308,7 +306,6 @@ class CryptoPortfolioApp:
             self.tree.insert(
                 "",
                 "end",
-                #values=(label, coin_id, f"{amount_val:g}", price_str, change_str, value_str),
                 values=(label, f"{amount_val:g}", price_str, change_str, value_str),
             )
 
